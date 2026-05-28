@@ -1,0 +1,19 @@
+# Skill output — generated disclosures should not be committed
+inventions-summary.json
+*-disclosure.md
+*-delta-report.md
+disclosures/
+
+# Exclude generated delta reports but NOT the template in assets/
+!inventions/assets/delta-report-template.md
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Packaging artifacts
+*.zip
