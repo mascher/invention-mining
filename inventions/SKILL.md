@@ -55,11 +55,15 @@ When the interview IS conducted: the code shows *what* was built; the interview 
 
 For each selected candidate, produce a disclosure document following the exact structure in `assets/disclosure-template.html`. Pull technical substance from the code, motivation and context from the interview, and abstraction from `references/abstraction.md`. The disclosure includes a **Claim Angles** section: method / system / computer-readable-medium framings of the inventive concept, explicitly labeled as angles for attorney review rather than claims. Keep the language descriptive per `references/posture.md`.
 
-Write each disclosure as its own HTML file. Also emit one `inventions-summary.json` capturing the shortlist and scores in the schema given in `references/survey.md`, so the results can be tracked or imported later.
+**Output format: HTML, not Markdown.** Read `assets/disclosure-template.html` before writing any disclosure. Every disclosure file must be a complete, self-contained HTML document (starting with `<!DOCTYPE html>`) that follows the template's structure and includes its inline CSS. Use `.html` file extensions. Do not write Markdown. The HTML format lets users open disclosures directly in a browser without any rendering tools.
+
+Also emit one `inventions-summary.json` capturing the shortlist and scores in the schema given in `references/survey.md`, so the results can be tracked or imported later.
 
 ### Phase 4 — Deliver
 
-Save the disclosure files and the summary JSON to the working directory (or wherever the user asks). Where the `present_files` tool is available, present the disclosure documents to the user. Close with the required disclaimer and the pre-disclosure/confidentiality reminder from `references/posture.md`, and a short suggested next-steps list (attorney review, prior-art search, capture of supporting evidence such as commits and benchmarks).
+Save the `.html` disclosure files and the summary JSON to the working directory (or wherever the user asks). Where the `present_files` tool is available, present the disclosure documents to the user. Close with the required disclaimer and the pre-disclosure/confidentiality reminder from `references/posture.md`, and a short suggested next-steps list (attorney review, prior-art search, capture of supporting evidence such as commits and benchmarks).
+
+Similarly, if comparison mode produced a delta report, it must also be a complete HTML document following `assets/delta-report-template.html`. Same rule: `<!DOCTYPE html>`, inline CSS, `.html` extension, no Markdown.
 
 ## A note on confidentiality
 
