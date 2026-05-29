@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta Report — {Codebase Name}</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.2em; margin-top: 2em; color: #333; }
+  h3 { font-size: 1.05em; margin-top: 1.5em; }
+  blockquote { border-left: 3px solid #888; margin: 1em 0; padding: 0.5em 1em; color: #555; background: #f9f9f9; }
+  table.meta { border-collapse: collapse; margin: 1em 0; }
+  table.meta td { padding: 2px 12px 2px 0; vertical-align: top; }
+  table.meta td:first-child { font-weight: bold; white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f4; font-weight: bold; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+  code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+  ul.summary { list-style: none; padding-left: 0; }
+  ul.summary li { margin: 4px 0; }
+  ul.summary li strong { display: inline-block; min-width: 180px; }
+  .discovery-card { border: 1px solid #ddd; border-radius: 4px; padding: 1em; margin: 1em 0; background: #fafafa; }
+  .discovery-card table { border: none; margin: 0.5em 0 0 0; }
+  .discovery-card td { border: none; padding: 3px 12px 3px 0; }
+  .discovery-card td:first-child { font-weight: bold; white-space: nowrap; width: 160px; }
+  .reason-key { font-size: 0.9em; margin-top: 1em; }
+  .reason-key code { font-weight: bold; }
+  .disclaimer, .confidentiality { font-size: 0.9em; color: #555; margin-top: 2em; }
+  .disclaimer strong, .confidentiality strong { color: #333; }
+</style>
+</head>
+<body>
+
+<h1>Delta Report — {Codebase Name}</h1>
+
+<blockquote>Comparison of skill-identified candidates against a known patent/invention list. Prepared as a decision aid for IP leadership. See disclaimer at the end.</blockquote>
+
+<table class="meta">
+  <tr><td>Report date</td><td>{ISO date}</td></tr>
+  <tr><td>Codebase</td><td>{repo path or URL}</td></tr>
+  <tr><td>Known list source</td><td>{description of where the known list came from}</td></tr>
+  <tr><td>Known list size</td><td>{N} items</td></tr>
+</table>
+
+<hr>
+
+<h2>Executive Summary</h2>
+
+<ul class="summary">
+  <li><strong>Candidates identified by skill:</strong> {N} (scoring >= threshold)</li>
+  <li><strong>Confirmed matches:</strong> {N} (skill found what you already knew)</li>
+  <li><strong>New discoveries:</strong> {N} (skill found candidates not in the known list)</li>
+  <li><strong>Missed items:</strong> {N} (in the known list but not found by the skill)</li>
+  <li><strong>Delta score:</strong> {N}% ({delta_score explanation}: of all valid discoveries, {N}% were previously unknown)</li>
+</ul>
+
+<p>{1-2 sentence headline finding, e.g., "The skill confirmed 9 of 12 known inventions and surfaced 4 additional candidates the committee had not identified."}</p>
+
+<h2>Methodology</h2>
+
+<ul>
+  <li><strong>Files analyzed:</strong> {N} of {total} source files</li>
+  <li><strong>Files skipped:</strong> {N} (exclusion reasons: {vendored, generated, test, etc.})</li>
+  <li><strong>Scan mode:</strong> {fast | guided}</li>
+  <li><strong>Primary languages:</strong> {list}</li>
+  <li><strong>Scoring threshold:</strong> {N} (from <code>config.md</code>)</li>
+  <li><strong>Matching approach:</strong> Semantic comparison of candidate problem/solution/benefit triples against known-list item titles and descriptions, at the inventive-concept level.</li>
+</ul>
+
+<h2>Confirmed Matches</h2>
+
+<p>Candidates the skill identified that match items in the known list. Validates the skill's recall.</p>
+
+<table>
+  <tr>
+    <th>#</th>
+    <th>Candidate Title</th>
+    <th>Known Item</th>
+    <th>Rubric Score</th>
+    <th>Match Rationale</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>{candidate title}</td>
+    <td>{known item title}</td>
+    <td>{total}/13</td>
+    <td>{1-2 sentence explanation of the semantic overlap}</td>
+  </tr>
+</table>
+
+<h2>New Discoveries</h2>
+
+<p>Candidates the skill identified that are <strong>not in the known list</strong>. These are the primary value: potential inventions the committee missed.</p>
+
+<!-- Repeat this card for each new discovery -->
+<div class="discovery-card">
+  <h3>{N}. {Candidate Title} (Score: {total}/13)</h3>
+  <table>
+    <tr><td>Category</td><td>{algorithmic / architectural / data-structure / integration / model-pipeline}</td></tr>
+    <tr><td>Code reference</td><td><code>{path/to/file.ext:line-range}</code></td></tr>
+    <tr><td>Problem</td><td>{specific technical limitation}</td></tr>
+    <tr><td>Solution</td><td>{how the approach addresses it — mechanism}</td></tr>
+    <tr><td>Benefit</td><td>{measurable advantage}</td></tr>
+    <tr><td>Confidence</td><td>{low / medium / high}</td></tr>
+    <tr><td>Counter-case</td><td>{strongest argument this is standard practice}</td></tr>
+    <tr><td>Recommended next step</td><td>{interview / draft disclosure / defer}</td></tr>
+  </table>
+</div>
+
+<h2>Missed Items</h2>
+
+<p>Items in the known list that the skill did <strong>not</strong> identify. Each includes a likely reason and suggested remediation.</p>
+
+<table>
+  <tr>
+    <th>#</th>
+    <th>Known Item</th>
+    <th>Likely Reason</th>
+    <th>Suggested Remediation</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>{known item title}</td>
+    <td>{not-in-repo / below-threshold / heuristic-skip / match-failure}</td>
+    <td>{specific suggestion, e.g., "Include repo X in next scan" or "Lower threshold to 7 for this category"}</td>
+  </tr>
+</table>
+
+<div class="reason-key">
+  <p><strong>Reason key:</strong></p>
+  <ul>
+    <li><code>not-in-repo</code> — The invention's code likely lives in a different repository than the one scanned.</li>
+    <li><code>below-threshold</code> — The skill found related code but scored it below the reporting threshold.</li>
+    <li><code>heuristic-skip</code> — File selection heuristics deprioritized or excluded the relevant files.</li>
+    <li><code>match-failure</code> — The skill found a candidate that may correspond to this item but failed to match them.</li>
+  </ul>
+</div>
+
+<h2>Calibration Recommendations</h2>
+
+<p>Based on this run, the following adjustments to the skill's configuration may improve future accuracy:</p>
+
+<ul>
+  <li>{Specific recommendation with rationale, e.g., "Lower the reporting threshold from 8 to 7 for architectural candidates — two known inventions scored 7 and were missed."}</li>
+  <li>{Specific recommendation about file selection, e.g., "Add 'middleware/' to the high-priority directory signals — one missed invention lived there."}</li>
+</ul>
+
+<p>Record these observations in the Calibration Notes section of <code>survey.md</code> and apply parameter changes in <code>config.md</code>.</p>
+
+<hr>
+
+<p class="disclaimer"><strong>Disclaimer.</strong> This report compares an AI-assisted codebase analysis against a provided list of known inventions. It is not legal advice, and it is not a patentability, novelty, non-obviousness, eligibility, or freedom-to-operate opinion. Terms such as "distinctive" and "new discovery" are technical descriptors relative to the provided known list, not legal conclusions. A registered patent attorney should evaluate these materials, ideally together with a prior-art search, before any filing or disclosure decision.</p>
+
+<p class="confidentiality"><strong>Confidentiality.</strong> This report may contain sensitive technical detail derived from source code, and it reveals the relationship between a patent portfolio and a codebase. In many jurisdictions, public disclosure of an invention before filing can affect or forfeit patent rights. Keep this report confidential, share it only with counsel and authorized personnel, and consult your attorney before any public disclosure.</p>
+
+</body>
+</html>

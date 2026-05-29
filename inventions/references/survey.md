@@ -123,7 +123,7 @@ The comparison produces three buckets:
 - A score of 0.25 means 1 in 4 inventions the skill found were new to the committee.
 - **When both confirmed and new are empty** (zero candidates above threshold), `delta_score = null`. Null means "not computable" — distinct from 0.0, which would mean "all discoveries were already known."
 
-The delta report is rendered using the template in `assets/delta-report-template.md`.
+The delta report is rendered using the template in `assets/delta-report-template.html`.
 
 ## Summary JSON schema
 

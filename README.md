@@ -33,8 +33,8 @@ inventions/                       # the skill (this folder is what you install)
 │   ├── git-context.md            # git blame attribution, context mining, timing check
 │   └── config.md                 # all tunable parameters in one place
 └── assets/
-    ├── disclosure-template.md    # the 10-section disclosure form
-    └── delta-report-template.md  # comparison mode output (confirmed/new/missed)
+    ├── disclosure-template.html   # the 10-section disclosure form
+    └── delta-report-template.html # comparison mode output (confirmed/new/missed)
 ```
 
 ## Installation
@@ -94,9 +94,9 @@ Expected flow: the skill scopes the repo, returns a ranked shortlist with scores
 
 ## Output
 
-- One Markdown invention disclosure per selected candidate (10 sections: summary, technical field, problem, inventive concept, how it works, advantages/evidence, alternatives, **claim angles for attorney review**, prior-art awareness, disclosure timing).
+- One HTML invention disclosure per selected candidate (10 sections: summary, technical field, problem, inventive concept, how it works, advantages/evidence, alternatives, **claim angles for attorney review**, prior-art awareness, disclosure timing). Open directly in a browser for easy viewing.
 - `inventions-summary.json` -- the shortlist, scores, confidence explanations, and advisory signals in a structured form for tracking or import. In comparison mode, includes the `comparison` object with confirmed/new/missed arrays and delta score.
-- **Delta report** (comparison mode only) -- a presentable report for IP leadership showing confirmed matches, new discoveries, and missed items with remediation suggestions.
+- **Delta report** (comparison mode only) -- an HTML report for IP leadership showing confirmed matches, new discoveries, and missed items with remediation suggestions. Open directly in a browser.
 
 ## Status
 

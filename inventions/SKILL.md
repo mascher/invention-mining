@@ -41,7 +41,7 @@ Read `references/survey.md` for the candidate categories, the scoring rubric, th
 
 Present the candidates that clear the threshold as a ranked shortlist, each with: a short descriptive title, the abstracted technical contribution, a concrete code reference (file and line range), the rubric scores, the confidence explanation, and a one-line note on why it stands out.
 
-If the user provides a **known patent/invention list**, run comparison mode (see `survey.md` Comparison Mode section) and produce a delta report using `assets/delta-report-template.md`.
+If the user provides a **known patent/invention list**, run comparison mode (see `survey.md` Comparison Mode section) and produce a delta report using `assets/delta-report-template.html`.
 
 Do not draft disclosures yet. End this phase by asking the user which candidates to pursue — they may know that one is already public, already filed, or licensed in from elsewhere, and that knowledge should override any score.
 
@@ -53,9 +53,9 @@ When the interview IS conducted: the code shows *what* was built; the interview 
 
 ### Phase 3 — Draft the disclosure(s)
 
-For each selected candidate, produce a disclosure document following the exact structure in `assets/disclosure-template.md`. Pull technical substance from the code, motivation and context from the interview, and abstraction from `references/abstraction.md`. The disclosure includes a **Claim Angles** section: method / system / computer-readable-medium framings of the inventive concept, explicitly labeled as angles for attorney review rather than claims. Keep the language descriptive per `references/posture.md`.
+For each selected candidate, produce a disclosure document following the exact structure in `assets/disclosure-template.html`. Pull technical substance from the code, motivation and context from the interview, and abstraction from `references/abstraction.md`. The disclosure includes a **Claim Angles** section: method / system / computer-readable-medium framings of the inventive concept, explicitly labeled as angles for attorney review rather than claims. Keep the language descriptive per `references/posture.md`.
 
-Write each disclosure as its own Markdown file. Also emit one `inventions-summary.json` capturing the shortlist and scores in the schema given in `references/survey.md`, so the results can be tracked or imported later.
+Write each disclosure as its own HTML file. Also emit one `inventions-summary.json` capturing the shortlist and scores in the schema given in `references/survey.md`, so the results can be tracked or imported later.
 
 ### Phase 4 — Deliver
 
@@ -73,5 +73,5 @@ Findings derived from source code can be sensitive, and premature public disclos
 - `references/interview.md` — The round-based interview structure for capturing tacit inventive knowledge, and the interview triage gate (when to skip).
 - `references/git-context.md` — Git blame attribution, commit-message context mining, and "Already public?" disclosure timing check.
 - `references/config.md` — All tunable parameters (scoring thresholds, triage gate values, batch sizes, file selection signals) in one place. Update here when calibration data suggests changes.
-- `assets/disclosure-template.md` — The exact disclosure document structure, including the Claim Angles section.
-- `assets/delta-report-template.md` — The comparison mode output template: executive summary, confirmed/new/missed tables, calibration recommendations.
+- `assets/disclosure-template.html` — The exact disclosure document structure, including the Claim Angles section.
+- `assets/delta-report-template.html` — The comparison mode output template: executive summary, confirmed/new/missed tables, calibration recommendations.

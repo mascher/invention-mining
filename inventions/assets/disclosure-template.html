@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invention Disclosure (Draft) — {Invention Title}</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.2em; margin-top: 2em; color: #333; }
+  blockquote { border-left: 3px solid #888; margin: 1em 0; padding: 0.5em 1em; color: #555; background: #f9f9f9; }
+  table.meta { border-collapse: collapse; margin: 1em 0; }
+  table.meta td { padding: 2px 12px 2px 0; vertical-align: top; }
+  table.meta td:first-child { font-weight: bold; white-space: nowrap; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+  code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+  .disclaimer, .confidentiality { font-size: 0.9em; color: #555; margin-top: 2em; }
+  .disclaimer strong, .confidentiality strong { color: #333; }
+  .claim-notice { border-left: 3px solid #c90; padding: 0.5em 1em; background: #fffbe6; margin: 1em 0; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Invention Disclosure (Draft) — {Invention Title}</h1>
+
+<blockquote>Draft prepared as an attorney-drafting aid. Descriptive, not a legal opinion. See disclaimer at the end.</blockquote>
+
+<table class="meta">
+  <tr><td>Disclosure ID</td><td>{kebab-id}</td></tr>
+  <tr><td>Date</td><td>{ISO date}</td></tr>
+  <tr><td>Codebase</td><td>{repo path or URL}</td></tr>
+  <tr><td>Primary code reference</td><td><code>{path/to/file.ext:line-range}</code></td></tr>
+  <tr><td>Contributors (if known)</td><td>{names / from git history — confirm with user}</td></tr>
+</table>
+
+<hr>
+
+<h2>1. Summary</h2>
+
+<p>Two to four sentences, understandable by a technical manager. What is the contribution, what problem does it address, and what is the resulting advantage. State the contribution at the inventive-concept level (see the abstraction guidance), not as "we used library X."</p>
+
+<h2>2. Technical field and context</h2>
+
+<p>The domain and the system environment in which this operates. What the surrounding system does, and where this contribution sits within it. Any constraints that shaped it (scale, latency, cost, hardware, regulatory, etc.).</p>
+
+<h2>3. Problem addressed</h2>
+
+<p>The specific technical limitation this overcomes. Describe the standard or prior approach and <em>why it was inadequate here</em> — drawn from interview Round 1. Be concrete about the failure mode (e.g., latency at p99, memory ceiling, correctness under concurrency), with numbers where available.</p>
+
+<h2>4. The inventive concept</h2>
+
+<p>The heart of the disclosure, from interview Round 2. State the key idea plainly, then explain why it is not the obvious approach — the non-trivial leap a competent engineer would not immediately reach for. If the contribution is a <em>combination</em> of elements, identify the combination and why it matters. Foreground the abstracted mechanism; keep the concrete code reference alongside as support.</p>
+
+<h2>5. How it works</h2>
+
+<p>A step-by-step technical description of the mechanism — enough that a person skilled in the area could understand and implement it. Language-agnostic where possible (describe the operation, not just the function call). Reference the concrete code (<code>file:line</code>) at each step so the description stays grounded and supports enablement. Include pseudocode and/or a diagram where it genuinely aids understanding; do not force them in where prose is clearer.</p>
+
+<h2>6. Advantages and evidence</h2>
+
+<p>The measurable benefits and how they are known — benchmarks, production metrics, before/after comparisons. Distinguish demonstrated results from expected ones.</p>
+
+<h2>7. Alternatives and variations</h2>
+
+<p>From interview Round 3. Other ways the same essential result could be achieved; which elements are load-bearing versus interchangeable; the boundaries and assumptions under which it operates. This maps the edges of the contribution.</p>
+
+<h2>8. Claim angles (for attorney review — NOT claims)</h2>
+
+<div class="claim-notice">The following are <strong>framings of the inventive concept to assist counsel</strong>, not patent claims and not legal conclusions about scope or patentability. A registered patent attorney determines actual claim scope, ideally after a prior-art search.</div>
+
+<ul>
+  <li><strong>Method angle:</strong> "A method for {…}, comprising {the key operations of the mechanism}…"</li>
+  <li><strong>System angle:</strong> "A system comprising {the key components}, configured to {function}…"</li>
+  <li><strong>Computer-readable-medium angle:</strong> "A non-transitory computer-readable medium storing instructions that, when executed, cause {the key operations}…"</li>
+</ul>
+
+<p>For each angle, keep it at the inventive-concept level and note in brackets which elements appear essential versus optional, so counsel can see the genus/species shape.</p>
+
+<h2>9. Prior-art awareness (inventor-reported only)</h2>
+
+<p>Any similar products, papers, or patents the inventors are aware of, as reported in the interview. This is <em>awareness capture only</em> — it is not a prior-art search and not an assessment. Counsel performs the actual search and analysis.</p>
+
+<h2>10. Disclosure timing (flag for attorney)</h2>
+
+<p>Whether and when any aspect has been disclosed publicly, shipped, demonstrated, or open-sourced, with dates if known. Flagged because disclosure timing can materially affect patent rights; the attorney evaluates the consequence.</p>
+
+<hr>
+
+<p class="disclaimer"><strong>Disclaimer.</strong> This material identifies and describes a distinctive technical contribution in the analyzed codebase to assist preparation of an invention disclosure. It is not legal advice, and it is not a patentability, novelty, non-obviousness, eligibility, or freedom-to-operate opinion. Terms such as "distinctive" are technical descriptors, not legal conclusions. A registered patent attorney should evaluate this material, ideally together with a prior-art search, before any filing or disclosure decision.</p>
+
+<p class="confidentiality"><strong>Confidentiality.</strong> This document may contain sensitive technical detail derived from source code. In many jurisdictions, public disclosure of an invention before filing can affect or forfeit patent rights. Keep it confidential, share it only with counsel and authorized personnel, and consult your attorney before any public disclosure.</p>
+
+</body>
+</html>

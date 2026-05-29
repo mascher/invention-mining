@@ -3,11 +3,16 @@
 All notable changes to this skill are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.2.1] -- 2026-05-29
+
+### Changed
+- **Output format switched to HTML.** Disclosure documents and delta reports are now generated as self-contained HTML files (with inline CSS) instead of Markdown, for easier viewing in a browser. Templates renamed from `.md` to `.html`.
+
 ## [0.2.0] -- 2026-05-28
 
 ### Added
 - **Comparison mode** in `survey.md`: diff skill output against a known patent/invention list. Produces three buckets (Confirmed, New, Missed) with match rationales and a delta score. Input validation checks for title-only items.
-- **Delta report template** (`assets/delta-report-template.md`): presentable output for IP leadership with executive summary, side-by-side new discovery layout, missed item remediation, and calibration recommendations.
+- **Delta report template** (`assets/delta-report-template.html`): presentable output for IP leadership with executive summary, side-by-side new discovery layout, missed item remediation, and calibration recommendations.
 - **Interview triage gate** in `interview.md`: skip interview when rubric total >= 10 AND confidence = "high". Skipped sections prefixed with "[Interview not conducted -- verify with inventor]". Timing verification prompt always fires on skip.
 - **Confidence system overhaul** in `survey.md`: anchored definitions for low/medium/high confidence, per-dimension explanations with counter-cases (steelman the opposing view), and a format spec.
 - **Git context mining** (`references/git-context.md`): git blame inventor attribution, commit-message context mining for design rationale, and "Already public?" disclosure timing check scanning git history for release signals.
