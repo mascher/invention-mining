@@ -17,6 +17,9 @@
   .disclaimer, .confidentiality { font-size: 0.9em; color: #555; margin-top: 2em; }
   .disclaimer strong, .confidentiality strong { color: #333; }
   .claim-notice { border-left: 3px solid #c90; padding: 0.5em 1em; background: #fffbe6; margin: 1em 0; color: #555; }
+  .diagram-container { margin: 1.5em 0; padding: 1em; background: #fafafa; border: 1px solid #e0e0e0; border-radius: 4px; }
+  .diagram-container .diagram-caption { font-size: 0.85em; color: #555; margin-top: 0.5em; font-style: italic; }
+  .mermaid { text-align: center; }
 </style>
 </head>
 <body>
@@ -43,6 +46,19 @@
 
 <p>The domain and the system environment in which this operates. What the surrounding system does, and where this contribution sits within it. Any constraints that shaped it (scale, latency, cost, hardware, regulatory, etc.).</p>
 
+<!-- DIAGRAM GUIDANCE: If the invention operates within a larger system and a system or
+     architecture diagram would help the reader understand where the contribution fits,
+     include one here using a Mermaid block. Example:
+<div class="diagram-container">
+  <pre class="mermaid">
+    graph LR
+      A[Component A] --> B[This Invention]
+      B --> C[Component C]
+  </pre>
+  <p class="diagram-caption">Figure 1: System context — where the contribution sits within the overall architecture.</p>
+</div>
+-->
+
 <h2>3. Problem addressed</h2>
 
 <p>The specific technical limitation this overcomes. Describe the standard or prior approach and <em>why it was inadequate here</em> — drawn from interview Round 1. Be concrete about the failure mode (e.g., latency at p99, memory ceiling, correctness under concurrency), with numbers where available.</p>
@@ -51,9 +67,33 @@
 
 <p>The heart of the disclosure, from interview Round 2. State the key idea plainly, then explain why it is not the obvious approach — the non-trivial leap a competent engineer would not immediately reach for. If the contribution is a <em>combination</em> of elements, identify the combination and why it matters. Foreground the abstracted mechanism; keep the concrete code reference alongside as support.</p>
 
+<!-- DIAGRAM GUIDANCE: If the inventive concept involves a data transformation pipeline,
+     state machine, or multi-step decision process, include a dataflow or flow diagram
+     here to show the conceptual mechanism at a high level. This diagram should depict
+     the inventive concept, not the implementation details (those go in Section 5). -->
+
 <h2>5. How it works</h2>
 
-<p>A step-by-step technical description of the mechanism — enough that a person skilled in the area could understand and implement it. Language-agnostic where possible (describe the operation, not just the function call). Reference the concrete code (<code>file:line</code>) at each step so the description stays grounded and supports enablement. Include pseudocode and/or a diagram where it genuinely aids understanding; do not force them in where prose is clearer.</p>
+<p>A step-by-step technical description of the mechanism — enough that a person skilled in the area could understand and implement it. Language-agnostic where possible (describe the operation, not just the function call). Reference the concrete code (<code>file:line</code>) at each step so the description stays grounded and supports enablement.</p>
+
+<!-- DIAGRAM GUIDANCE: This section benefits most from diagrams. Include one or more of:
+     - A FLOW DIAGRAM showing the step-by-step process (flowchart TD/LR)
+     - A DATAFLOW DIAGRAM showing how data moves through the mechanism (graph LR)
+     - A SEQUENCE DIAGRAM showing interactions between components (sequenceDiagram)
+     Only include diagrams that genuinely aid understanding; do not force them in
+     where prose is clearer. Each diagram should have a caption. Example:
+<div class="diagram-container">
+  <pre class="mermaid">
+    flowchart TD
+      A[Step 1: Receive input] --> B{Decision point}
+      B -->|Path A| C[Step 2a: Process]
+      B -->|Path B| D[Step 2b: Alternative]
+      C --> E[Step 3: Output]
+      D --> E
+  </pre>
+  <p class="diagram-caption">Figure N: Process flow for the mechanism described above.</p>
+</div>
+-->
 
 <h2>6. Advantages and evidence</h2>
 
@@ -89,5 +129,9 @@
 
 <p class="confidentiality"><strong>Confidentiality.</strong> This document may contain sensitive technical detail derived from source code. In many jurisdictions, public disclosure of an invention before filing can affect or forfeit patent rights. Keep it confidential, share it only with counsel and authorized personnel, and consult your attorney before any public disclosure.</p>
 
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+</script>
 </body>
 </html>

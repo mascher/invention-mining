@@ -57,6 +57,15 @@ For each selected candidate, produce a disclosure document following the exact s
 
 **Output format: HTML, not Markdown.** Read `assets/disclosure-template.html` before writing any disclosure. Every disclosure file must be a complete, self-contained HTML document (starting with `<!DOCTYPE html>`) that follows the template's structure and includes its inline CSS. Use `.html` file extensions. Do not write Markdown. The HTML format lets users open disclosures directly in a browser without any rendering tools.
 
+**Diagrams.** For each disclosure, evaluate whether the invention would be better understood with visual diagrams. Include diagrams when they genuinely aid comprehension — do not force them in where prose is sufficient. The template uses [Mermaid.js](https://mermaid.js.org/) loaded via CDN; write diagram source in `<pre class="mermaid">` blocks inside a `<div class="diagram-container">`, with a `<p class="diagram-caption">` below each. The template contains HTML comments showing the exact markup pattern and where diagrams belong. Appropriate diagram types:
+
+- **Flow diagram** (`flowchart TD` or `flowchart LR`): when the invention involves a multi-step process, decision logic, or algorithm. Place in Section 5 (How it works). Most disclosures will benefit from at least one flow diagram here.
+- **System / architecture diagram** (`graph LR` or `graph TD`): when the invention operates within a larger system and its position or interactions matter. Place in Section 2 (Technical field and context).
+- **Dataflow diagram** (`graph LR`): when the invention transforms, routes, or pipelines data. Place in Section 4 (The inventive concept) or Section 5 depending on whether it depicts the concept or the mechanism.
+- **Sequence diagram** (`sequenceDiagram`): when the invention involves interactions between components over time. Place in Section 5.
+
+Label each diagram with a numbered figure caption. Keep diagrams at the inventive-concept level per the Abstraction Principle — show the mechanism, not implementation-specific class names or function signatures.
+
 Also emit one `inventions-summary.json` capturing the shortlist and scores in the schema given in `references/survey.md`, so the results can be tracked or imported later.
 
 ### Phase 4 — Deliver
